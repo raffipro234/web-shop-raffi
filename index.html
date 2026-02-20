@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Web Shop Raffi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#2b1055,#09001a);
+  color:#fff;
+}
+
+/* STAR */
+.star{
+  position:fixed;width:2px;height:2px;background:white;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+
+.planet{
+  position:fixed;border-radius:50%;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-20px)}}
+
+.container{max-width:1000px;margin:auto;padding:20px}
+
+/* INTRO */
+#intro{
+  display:flex;justify-content:center;align-items:center;height:100vh;
+}
+.intro-card{
+  background:#12102a;
+  border-radius:25px;
+  padding:30px;
+  text-align:center;
+  width:320px;
+  box-shadow:0 0 40px #7f5cff;
+}
+.intro-card img{
+  width:120px;border-radius:50%;
+  box-shadow:0 0 20px #00f7ff;
+}
+.btn{
+  margin-top:15px;
+  padding:12px 30px;
+  border-radius:30px;
+  background:linear-gradient(45deg,#7f5cff,#00f7ff);
+  color:#fff;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+  width:100%;
+}
+
+/* SHOP */
+#shop{display:none}
+
+/* BANNER */
+.banner{
+  background:#1a1640;
+  border-radius:25px;
+  padding:40px;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#141233;
+  border-radius:20px;
+  padding:20px;
+}
+.price{color:#00f7ff;font-weight:bold}
+
+/* PAYMENT */
+#payment{
+  display:none;
+  margin-top:40px;
+  background:#1b1845;
+  border-radius:25px;
+  padding:30px;
+}
+.success{display:none;margin-top:20px}
+
+footer{text-align:center;margin:40px 0;opacity:.6}
+</style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<120;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ document.body.appendChild(s);
+}
+</script>
+
+<div class="planet" style="width:100px;height:100px;background:#7f5cff;top:10%;left:5%"></div>
+<div class="planet" style="width:140px;height:140px;background:#00f7ff;bottom:10%;right:5%"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-card">
+    <img src="https://j.top4top.io/p_3703cuakq1.jpg">
+    <h2>Web Shop Raffi</h2>
+    <p>Aman • Trusted • Fast</p>
+    <button class="btn" onclick="enterShop()">Masuk Shop</button>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="container">
+
+  <div class="banner">
+    <h1>🚀 Web Shop Raffi Official</h1>
+    <p>Wajib upload bukti transfer • Aman - terpercaya - Fast Respon</p>
+  </div>
+
+  <div class="products">
+    <div class="card">
+      <h3>Partner Function VnX</h3>
+      <p class="price">Rp 15.000</p>
+      <button class="btn" onclick="buy('Partner Function VnX','15000')">Beli</button>
+    </div>
+
+    <div class="card">
+      <h3>Owner Function VnX</h3>
+      <p class="price">Rp 35.000</p>
+      <button class="btn" onclick="buy('Owner Function VnX','35000')">Beli</button>
+    </div>
+
+    <div class="card">
+      <h3>TK Function VnX</h3>
+      <p class="price">Rp 45.000</p>
+      <button class="btn" onclick="buy('TK Function VnX','45000')">Beli</button>
+    </div>
+
+    <div class="card">
+      <h3>Team Function VnX</h3>
+      <p class="price">Rp 65.000</p>
+      <button class="btn" onclick="buy('Team Function VnX','65000')">Beli</button>
+    </div>
+    
+    <div class="card">
+      <h3>Resseller Sc Vionix Invictus</h3>
+      <p class="price">Rp 30.000</p>
+      <button class="btn" onclick="buy('Ress Sc Vionix Invicts','30000')">Beli</button>
+    </div>
+    
+    <div class="card">
+      <h3>Pt Panel Privat</h3>
+      <p class="price">Rp 7.000</p>
+      <button class="btn" onclick="buy('Pt Panel Privat','7000')">Beli</button>
+    </div>
+    
+    <div class="card">
+      <h3>Admin Panel Privat</h3>
+      <p class="price">Rp 5.000</p>
+      <button class="btn" onclick="buy('Adp Privat','5000')">Beli</button>
+    </div>
+    
+    <div class="card">
+      <h3>Panel Unli Privat</h3>
+      <p class="price">Rp 1.000</p>
+      <button class="btn" onclick="buy('Panel Unli Privat','1000')">Beli</button>
+    </div>
+
+    <div class="card">
+      <h3>Ress Panel Privat By @Raffioffci2</h3>
+      <p class="price">Rp 3.000</p>
+      <button class="btn" onclick="buy('Panel Privat','2000')">Beli</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div id="payment">
+    <h2>💳 Pembayaran</h2>
+    <p id="selectedProduct"></p>
+
+    <a href="https://paymentt-raffioffci2.vercel.app" target="_blank" class="btn">
+      Buka Halaman Payment
+    </a>
+
+    <br><br>
+    <input type="file" id="proof">
+
+    <button class="btn" onclick="sendProof()">Kirim Bukti Transfer</button>
+
+    <p style="color:#ffcc00;font-size:14px">
+      ⚠ Wajib upload bukti TF, jika tidak otomatis kick
+    </p>
+
+    <div class="success" id="success">
+      <h3>✅ Bukti diterima</h3>
+      <p><b>Masuk GB?</b></p>
+      <p>PV admin & bawa bukti transfer</p>
+      <p>INFO TESTI & PRODUK LAINNYA BSA MSK SALURAN KU YG DI BAWAH INI</p>
+
+      <a href="https://t.me/Raffioffci2" target="_blank" class="btn">
+        CHAT ADMIN (@Raffioffci2)
+      </a>
+      
+      <a href="https://t.me/kayzoreal" target="_blank" class="btn">
+        MY SALURAN (@kayzoreal)
+      </a>
+
+      <button class="btn" onclick="backShop()">Beli Produk Lain</button>
+    </div>
+  </div>
+
+  <footer>Create By @Raffioffci2</footer>
+</div>
+
+<script>
+function enterShop(){
+ intro.style.display='none';
+ shop.style.display='block';
+}
+function buy(name,price){
+ payment.style.display='block';
+ selectedProduct.innerHTML=
+   "<b>Produk:</b> "+name+"<br><b>Harga:</b> Rp "+price;
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function sendProof(){
+ if(!proof.files.length){
+   alert("❌ Upload bukti transfer dulu!");
+   return;
+ }
+ success.style.display='block';
+}
+function backShop(){
+ payment.style.display='none';
+ success.style.display='none';
+}
+</script>
+
+</body>
+</html>
